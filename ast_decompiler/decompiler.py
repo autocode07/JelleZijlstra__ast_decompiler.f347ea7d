@@ -145,7 +145,7 @@ class KeywordArg(ast.AST):
         self.value = value
 
 
-class Decompiler(ast.NodeVisitor):
+class Decompiler():
     def __init__(
         self, indentation: int, line_length: int, starting_indentation: int
     ) -> None:
