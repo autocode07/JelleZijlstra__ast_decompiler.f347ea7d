@@ -351,7 +351,8 @@ class Decompiler(ast.NodeVisitor):
     def visit_For(self, node: ast.For) -> None:
         self.write_for(node)
 
-    def visit_AsyncFor(self, node: ast.AsyncFor) -> None:
+    def visit_AsyncFor(self, node: ast.AsyncFor) ->None:
+        """TODO: Implement this function"""
         self.write_for(node, is_async=True)
 
     def write_for(
