@@ -884,18 +884,33 @@ class Decompiler(ast.NodeVisitor):
             self.write("}")
 
     def visit_JoinedStr(self, node: ast.JoinedStr) -> None:
-        has_parent = isinstance(self.get_parent_node(), ast.FormattedValue)
-        with self.f_literalise_if(not has_parent):
-            for value in node.values:
-                if isinstance(value, ast.Str):
-                    # always escape '
-                    self.write(
-                        value.s.encode("unicode-escape")
-                        .decode("ascii")
-                        .replace("'", r"\'")
-                    )
-                else:
-                    self.visit(value)
+        # Choose appropriate quote character - prefer single quotes unless they're in the content
+        quote_char = "'"
+        for value in node.values:
+            if hasattr(value, 's') and "'" in value.s:
+                quote_char = '"'
+                break
+            elif hasattr(value, 'value') and isinstance(value.value, str) and "'" in value.value:
+                quote_char = '"'
+                break
+    
+        self.write(f"f{quote_char}")
+    
+        for value in node.values:
+            if isinstance(value, ast.FormattedValue):
+                self.visit(value)
+            elif isinstance(value, ast.Str):
+                # Write string content directly (no quotes since we're inside an f-string)
+                s = value.s.encode("unicode-escape").decode("ascii")
+                s = s.replace(quote_char, "\\" + quote_char)
+                self.write(s)
+            elif isinstance(value, ast.Constant) and isinstance(value.value, str):
+                # Handle Constant nodes with string values (Python 3.8+)
+                s = value.value.encode("unicode-escape").decode("ascii")
+                s = s.replace(quote_char, "\\" + quote_char)
+                self.write(s)
+    
+        self.write(quote_char)
 
     def visit_Bytes(self, node: ast.Bytes) -> None:
         self.write(repr(node.s))
