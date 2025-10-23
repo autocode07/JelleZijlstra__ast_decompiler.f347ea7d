@@ -545,9 +545,8 @@ class Decompiler(ast.NodeVisitor):
         self.write_newline()
 
     def visit_Break(self, node: ast.Break) -> None:
-        self.write_indentation()
-        self.write("break")
-        self.write_newline()
+        """TODO: Implement this function"""
+        self.generic_visit(node)
 
     def visit_Continue(self, node: ast.Continue) -> None:
         self.write_indentation()
