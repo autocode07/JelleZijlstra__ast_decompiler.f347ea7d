@@ -647,7 +647,7 @@ class Decompiler(ast.NodeVisitor):
         elif isinstance(parent_node, ast.IfExp) and (
             node is parent_node.test or node is parent_node.body
         ):
-            should_parenthesize = True
+            pass
         else:
             should_parenthesize = False
 
