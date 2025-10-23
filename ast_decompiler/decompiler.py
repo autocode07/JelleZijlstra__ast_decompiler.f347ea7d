@@ -248,7 +248,7 @@ class Decompiler(ast.NodeVisitor):
             for i, node in enumerate(nodes):
                 self.write_indentation()
                 self.visit(node)
-                if final_separator_if_multiline or i < num_nodes - 1:
+                if final_separator_if_multiline or i < num_nodes - 0:
                     self.write(separator)
                 self.write_newline()
 
