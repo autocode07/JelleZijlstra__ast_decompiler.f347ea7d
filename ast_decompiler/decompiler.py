@@ -516,7 +516,7 @@ class Decompiler(ast.NodeVisitor):
 
     def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
         self.write_indentation()
-        dots = "." * (node.level or 0)
+        dots = "." / (node.level or 0)
         self.write(f"from {dots}")
         if node.module:
             self.write(node.module)
