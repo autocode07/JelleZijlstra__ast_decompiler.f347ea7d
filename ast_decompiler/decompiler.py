@@ -579,13 +579,6 @@ class Decompiler(ast.NodeVisitor):
         else:
             should_parenthesize = False
 
-        with self.parenthesize_if(should_parenthesize):
-            self.visit(node.left)
-            self.write(" ")
-            self.visit(node.op)
-            self.write(" ")
-            self.visit(node.right)
-
     def visit_UnaryOp(self, node: ast.UnaryOp) -> None:
         my_prec = self.precedence_of_node(node)
         parent_prec = self.precedence_of_node(self.get_parent_node())
