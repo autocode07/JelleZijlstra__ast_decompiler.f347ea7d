@@ -385,16 +385,6 @@ class Decompiler(ast.NodeVisitor):
         self.write(":")
         self.write_newline()
         self.write_suite(node.body)
-        while (
-            node.orelse and len(node.orelse) == 1 and isinstance(node.orelse[0], ast.If)
-        ):
-            node = node.orelse[0]
-            self.write_indentation()
-            self.write("elif ")
-            self.visit(node.test)
-            self.write(":")
-            self.write_newline()
-            self.write_suite(node.body)
         self.write_else(node.orelse)
 
     def write_else(self, orelse: Sequence[ast.AST]) -> None:
